@@ -1,0 +1,28 @@
+// 単語データだけのファイル
+const wordDataset = [
+    { id: 126, word: "excellent", type: "形", mean: "すばらしい、非常に優れた、優秀な", sentence: "The restaurant is known for its excellent service.", blankWord: "excellent" },
+    { id: 127, word: "fund", type: "名/動", mean: "資金、基金 / 資金を提供する", sentence: "We need additional funds to start the project.", blankWord: "funds" },
+    { id: 128, word: "operate", type: "動", mean: "運営する、操作する、操業する、作動する", sentence: "Our company plans to operate a business in Canada.", blankWord: "operate" },
+    { id: 129, word: "résumé", type: "名", mean: "履歴書", sentence: "Please submit a cover letter and résumé.", blankWord: "résumé" },
+    { id: 130, word: "reschedule", type: "動", mean: "予定を変更する", sentence: "Could we reschedule an appointment for next week?", blankWord: "reschedule" },
+    { id: 131, word: "describe", type: "動", mean: "説明する、描写する", sentence: "Can you describe a situation where you solved a problem?", blankWord: "describe" },
+    { id: 132, word: "inform", type: "動", mean: "知らせる", sentence: "We will inform customers about new products soon.", blankWord: "inform" },
+    { id: 133, word: "volunteer", type: "動/名", mean: "進んで申し出る、志願する / ボランティア", sentence: "Victoria volunteered to work on Saturday.", blankWord: "volunteered" },
+    { id: 134, word: "executive", type: "名/形", mean: "重役、役員 / 重役の、役員の", sentence: "He met with a company executive yesterday.", blankWord: "executive" },
+    { id: 135, word: "transportation", type: "名", mean: "交通機関、交通手段、輸送", sentence: "Many employees use public transportation to commute.", blankWord: "transportation" },
+    { id: 136, word: "branch", type: "名", mean: "支店、支社、支部、分館、枝", sentence: "They decided to set up a branch in Budapest.", blankWord: "branch" },
+    { id: 137, word: "refund", type: "名/動", mean: "返金 / 返金する", sentence: "The customer requested a full refund for the broken item.", blankWord: "refund" },
+    { id: 138, word: "successful", type: "形", mean: "成功した、好結果の", sentence: "The marketing project was highly successful.", blankWord: "successful" },
+    { id: 139, word: "merchandise", type: "名", mean: "商品", sentence: "Customers can return some merchandise within a week.", blankWord: "merchandise" },
+    { id: 140, word: "remind", type: "動", mean: "思い出させる、念を押す", sentence: "Thanks for reminding me about the meeting.", blankWord: "reminding" },
+    { id: 141, word: "estimate", type: "名/動", mean: "見積もり（書） / 見積もる", sentence: "We need to request a cost estimate from the builder.", blankWord: "estimate" },
+    { id: 142, word: "launch", type: "動/名", mean: "開始する、売り出す / 開始、発売", sentence: "The team is ready to launch a Web site tomorrow.", blankWord: "launch" },
+    { id: 143, word: "appreciate", type: "動", mean: "感謝する、ありがたく思う、価値を認める", sentence: "We deeply appreciate your support during this time.", blankWord: "appreciate" },
+    { id: 144, word: "track", type: "動/名", mean: "追跡する / 線路、プラットホーム、走路", sentence: "You can use a tracking number to follow your package.", blankWord: "tracking" },
+    { id: 145, word: "unfortunately", type: "副", mean: "残念ながら、あいにく", sentence: "Unfortunately, we missed the deadline for registration.", blankWord: "Unfortunately" },
+    { id: 146, word: "editor", type: "名", mean: "編集者", sentence: "She works as a magazine editor in Tokyo.", blankWord: "editor" },
+    { id: 147, word: "previous", type: "形", mean: "前の、以前の", sentence: "Applicants must have previous experience as a manager.", blankWord: "previous" },
+    { id: 148, word: "commercial", type: "形/名", mean: "商業用の、商売用の / CM", sentence: "The agency handles commercial real estate sales.", blankWord: "commercial" },
+    { id: 149, word: "reference", type: "名/動", mean: "推薦（状）、紹介（先）、参照 / 言及する", sentence: "Please provide a letter of reference from your past employer.", blankWord: "reference" },
+    { id: 150, word: "invitation", type: "名", mean: "招待（状）", sentence: "It is my pleasure to accept an invitation to the party.", blankWord: "invitation" }
+];

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英単語ランダム実力テスト</title>
+    <!-- 外部CSSファイルの読み込み -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- モード切り替えタブを追加 -->
+    <div class="tab-container">
+        <button type="button" id="tab-card" class="tab-btn active" onclick="switchMode('card')">単語カード</button>
+        <button type="button" id="tab-test" class="tab-btn" onclick="switchMode('test')">テストに挑戦</button>
+    </div>
+
+    <div class="container">
+        <!-- 単語カードセクション（初期表示） -->
+        <div id="flashcard-section">
+            <h1>英単語カード（全25語）</h1>
+            <p class="subtitle">カードをクリックすると「英語」と「日本語」が裏返ります。</p>
+
+            <div class="card-wrapper">
+                <div class="flip-card" onclick="flipCard()">
+                    <div class="flip-card-inner" id="card-inner">
+                        <div class="flip-card-front" id="card-front">
+                            <!-- ここに英語が表示されます -->
+                        </div>
+                        <div class="flip-card-back" id="card-back">
+                            <!-- ここに日本語が表示されます -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-controls">
+                <button type="button" onclick="prevCard()" class="btn-secondary">前の単語</button>
+                <span id="card-indicator" style="font-weight: bold; margin: 0 15px;">1 / 25</span>
+                <button type="button" onclick="nextCard()">次の単語</button>
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" onclick="shuffleCards()" class="btn-secondary"
+                    style="font-size: 0.9rem; padding: 6px 15px;">カードをシャッフル</button>
+            </div>
+        </div>
+
+        <!-- テストセクション（最初は非表示にする） -->
+        <div id="test-section" style="display: none;">
+            <h1>英単語実力テスト（全20問）</h1>
+            <p class="subtitle">※テスト画面を開くたびに、問題がランダムに変わります。</p>
+
+            <form id="test-form">
+                <!-- 大問1 -->
+                <h2>大問1：語彙選択問題（各5点）</h2>
+                <p>次の日本語の意味に最も適した英単語を、4つの選択肢から一つ選びなさい。</p>
+                <div id="section1"></div>
+
+                <!-- 大問2 -->
+                <h2>大問2：文脈空欄補充問題（各5点）</h2>
+                <p>次の英文の空欄に最も適した単語を、4つの選択肢から一つ選びなさい。(日本語訳はありません)</p>
+                <div id="section2"></div>
+
+                <!-- 大問3 -->
+                <h2>大問3：記述式・和文英訳空欄補充問題（各5点）</h2>
+                <p>日本語の文に合うように、英文の空欄に適した英単語を記述しなさい。（最初の1文字が指定されています。すべて小文字で入力してください）</p>
+                <div id="section3"></div>
+
+                <!-- 大問4 -->
+                <h2>大問4：マッチング問題（各5点）</h2>
+                <p>提示された日本語に最も適合する英語を、選択肢（A〜E）からそれぞれ一つ選びなさい。</p>
+                <div id="section4"></div>
+
+                <div class="btn-container">
+                    <button type="button" onclick="gradeTest()">採点する</button>
+                    <button type="button" onclick="if(confirm('本当に新しい問題を作成しますか？現在の解答は消去されます。')) location.reload();"
+                        class="btn-reload">新しい問題を作る</button>
+                </div>
+            </form>
+
+            <div id="result"></div>
+        </div>
+
+        <!-- 外部JavaScriptファイルの読み込み -->
+        <script src="data.js"></script>
+        <script src="script.js"></script>
+</body>
+
+</html>
