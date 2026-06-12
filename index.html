@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英単語ランダム実力テスト ＆ マネージャー</title>
+    <!-- 外部CSSファイルの読み込み -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- モード切り替えタブ（3つの画面をコントロール） -->
+    <div class="tab-container">
+        <button type="button" id="tab-manage" class="tab-btn active" onclick="switchMode('manage')">データ管理</button>
+        <button type="button" id="tab-card" class="tab-btn" onclick="switchMode('card')">単語カード</button>
+        <button type="button" id="tab-test" class="tab-btn" onclick="switchMode('test')">テストに挑戦</button>
+    </div>
+
+    <div class="container">
+
+        <!-- ==========================================
+             1. データ管理セクション（初期表示）
+             ========================================== -->
+        <div id="manage-section">
+            <h1>単語データマネージャー</h1>
+            <div class="range-selector-zone"
+                style="margin-bottom: 25px; padding: 12px; background: #e8f4fd; border-radius: 8px; border: 1px solid #b8daff; display: flex; align-items: center; gap: 10px;">
+                <label for="global-range-select" style="font-weight: bold; color: #0056b3;">現在の学習対象範囲:</label>
+                <select id="global-range-select" onchange="onGlobalRangeChange()"
+                    style="padding: 6px 12px; font-size: 0.95rem; border-radius: 4px; border: 1px solid #ced4da; cursor: pointer;">
+                    <!-- 動的にグループが追加されます -->
+                </select>
+            </div>
+            <p class="subtitle">生のテキストデータをコピペして、ブラウザ（LocalStorage）に保存・蓄積できます。</p>
+            <div class="input-area">
+                <h2>生データの貼り付け</h2>
+                <textarea id="inputText" placeholder="ここに151〜175のようなフォーマットのテキストを貼り付けてください"></textarea>
+                <div class="actions">
+                    <button type="button" onclick="convertAndSave()" class="btn-primary">変換してローカルに保存する</button>
+                </div>
+            </div>
+
+            <div class="status-area">
+                <h2>登録中の単語一覧 (<span id="wordCount">0</span>語)</h2>
+                <button type="button" class="btn-danger" onclick="clearAllData()">全データを削除</button>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>単語</th>
+                                <th>品詞</th>
+                                <th>意味</th>
+                                <th>英語フレーズ</th>
+                                <th>空欄語</th>
+                            </tr>
+                        </thead>
+                        <tbody id="datasetTableBody">
+                            <!-- 保存された単語データが動的に挿入されます -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="backup-area">
+                <h2>JavaScript配列コード出力 (バックアップ用)</h2>
+                <div class="output-container">
+                    <button type="button" class="btn-success copy-btn" onclick="copyResult()">コードをコピー</button>
+                    <textarea id="outputText" readonly placeholder="保存されたデータが自動的にJavaScript配列形式でここに出力されます"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             2. 単語カードセクション
+             ========================================== -->
+        <div id="flashcard-section" style="display: none;">
+
+            <h1>英単語カード（全<span id="total-card-count">0</span>語）</h1>
+            <p class="subtitle">カードをクリックすると「英語」と「日本語」が裏返ります。</p>
+
+            <div id="card-available-area">
+                <div class="card-wrapper">
+                    <div class="flip-card" onclick="flipCard()">
+                        <div class="flip-card-inner" id="card-inner">
+                            <div class="flip-card-front" id="card-front">
+                                <!-- ここに英語が動的に表示されます -->
+                            </div>
+                            <div class="flip-card-back" id="card-back">
+                                <!-- ここに日本語が動的に表示されます -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-controls">
+                    <button type="button" onclick="prevCard()" class="btn-secondary">前の単語</button>
+                    <span id="card-indicator" style="font-weight: bold; margin: 0 15px;">0 / 0</span>
+                    <button type="button" onclick="nextCard()" class="btn-primary">次の単語</button>
+                </div>
+                <div class="card-shuffle-zone">
+                    <button type="button" onclick="shuffleCards()" class="btn-secondary">カードをシャッフル</button>
+                </div>
+            </div>
+
+            <!-- データが足りない時の警告エリア -->
+            <div id="card-error-area" class="error-message" style="display: none;">
+                データ管理画面から単語データを登録してください。
+            </div>
+        </div>
+
+        <!-- ==========================================
+             3. テストセクション
+             ========================================== -->
+        <div id="test-section" style="display: none;">
+            <h1>英単語実力テスト（全20問）</h1>
+            <p class="subtitle">※テスト画面を開くたびに、問題がランダムに変わります。</p>
+
+            <div id="test-available-area">
+                <form id="test-form">
+                    <!-- 大問1 -->
+                    <div class="test-block">
+                        <h2>大問1：語彙選択問題（各5点）</h2>
+                        <p class="instruction">次の日本語の意味に最も適した英単語を、4つの選択肢から一つ選びなさい。</p>
+                        <div id="section1"></div>
+                    </div>
+
+                    <!-- 大問2 -->
+                    <div class="test-block">
+                        <h2>大問2：文脈空欄補充問題（各5点）</h2>
+                        <p class="instruction">次の英文の空欄に最も適した単語を、4つの選択肢から一つ選びなさい。(日本語訳はありません)</p>
+                        <div id="section2"></div>
+                    </div>
+
+                    <!-- 大問3 -->
+                    <div class="test-block">
+                        <h2>大問3：記述式・和文英訳空欄補充問題（各5点）</h2>
+                        <p class="instruction">日本語の文に合うように、英文の空欄に適した英単語を記述しなさい。（最初の1文字が指定されています。すべて小文字で入力してください）</p>
+                        <div id="section3"></div>
+                    </div>
+
+                    <!-- 大問4 -->
+                    <div class="test-block">
+                        <h2>大問4：マッチング問題（各5点）</h2>
+                        <p class="instruction">提示された日本語に最も適合する英語を、選択肢（A〜E）からそれぞれ一つ選びなさい。</p>
+                        <div id="section4"></div>
+                    </div>
+
+                    <div class="btn-container">
+                        <button type="button" onclick="gradeTest()" class="btn-submit">採点する</button>
+                        <button type="button" onclick="resetTestWithConfirm()" class="btn-reload">新しい問題を作る</button>
+                    </div>
+                </form>
+
+                <!-- 採点結果の出力エリア -->
+                <div id="result" style="display: none;"></div>
+            </div>
+
+            <!-- データが足りない時の警告エリア（4択のダミー生成等のため20語以上必要） -->
+            <div id="test-error-area" class="error-message" style="display: none;">
+                テストを生成するには、データ管理画面から単語データを最低20語以上登録してください。
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 外部JavaScriptファイルの読み込み（1つに集約） -->
+    <script src="script.js"></script>
+</body>
+
+</html>
